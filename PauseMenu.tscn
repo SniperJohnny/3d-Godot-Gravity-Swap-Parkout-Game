@@ -1,0 +1,157 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://PauseMenu.cs" id="1_script"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_script")
+
+[node name="Menu" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Menu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5)
+
+[node name="Center" type="CenterContainer" parent="Menu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainPanel" type="PanelContainer" parent="Menu/Center"]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Menu/Center/MainPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="Menu/Center/MainPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Menu/Center/MainPanel/Margin/VBox"]
+layout_mode = 2
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Menu/Center/MainPanel/Margin/VBox"]
+custom_minimum_size = Vector2(220, 40)
+layout_mode = 2
+text = "Resume"
+
+[node name="SettingsButton" type="Button" parent="Menu/Center/MainPanel/Margin/VBox"]
+custom_minimum_size = Vector2(220, 40)
+layout_mode = 2
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="Menu/Center/MainPanel/Margin/VBox"]
+custom_minimum_size = Vector2(220, 40)
+layout_mode = 2
+text = "Quit"
+
+[node name="SettingsPanel" type="PanelContainer" parent="Menu/Center"]
+visible = false
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Menu/Center/SettingsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="Menu/Center/SettingsPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Menu/Center/SettingsPanel/Margin/VBox"]
+layout_mode = 2
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="MouseRow" type="HBoxContainer" parent="Menu/Center/SettingsPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="MouseLabel" type="Label" parent="Menu/Center/SettingsPanel/Margin/VBox/MouseRow"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+text = "Mouse sensitivity"
+
+[node name="MouseSlider" type="HSlider" parent="Menu/Center/SettingsPanel/Margin/VBox/MouseRow"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.0005
+max_value = 0.01
+step = 0.0005
+value = 0.0025
+
+[node name="ControllerRow" type="HBoxContainer" parent="Menu/Center/SettingsPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ControllerLabel" type="Label" parent="Menu/Center/SettingsPanel/Margin/VBox/ControllerRow"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+text = "Controller sensitivity"
+
+[node name="ControllerSlider" type="HSlider" parent="Menu/Center/SettingsPanel/Margin/VBox/ControllerRow"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.5
+max_value = 8.0
+step = 0.1
+value = 2.5
+
+[node name="DistanceRow" type="HBoxContainer" parent="Menu/Center/SettingsPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="DistanceLabel" type="Label" parent="Menu/Center/SettingsPanel/Margin/VBox/DistanceRow"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+text = "Camera distance"
+
+[node name="DistanceSlider" type="HSlider" parent="Menu/Center/SettingsPanel/Margin/VBox/DistanceRow"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 2.0
+max_value = 10.0
+step = 0.5
+value = 4.0
+
+[node name="InvertRow" type="HBoxContainer" parent="Menu/Center/SettingsPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="InvertLabel" type="Label" parent="Menu/Center/SettingsPanel/Margin/VBox/InvertRow"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+text = "Invert camera Y"
+
+[node name="InvertCheck" type="CheckBox" parent="Menu/Center/SettingsPanel/Margin/VBox/InvertRow"]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="Menu/Center/SettingsPanel/Margin/VBox"]
+custom_minimum_size = Vector2(220, 40)
+layout_mode = 2
+text = "Back"

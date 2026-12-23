@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://b5xi2ya1o74p1"]
 
 [ext_resource type="PackedScene" uid="uid://dhyiqjewfntnj" path="res://Player.tscn" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://dlsf0pktgbdiq" path="res://OutOfBoundsScript.cs" id="2_e2o6t"]
+[ext_resource type="PackedScene" path="res://PauseMenu.tscn" id="3_pause"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mwb40"]
 size = Vector3(20, 1, 20)
@@ -8,26 +10,33 @@ size = Vector3(20, 1, 20)
 [sub_resource type="BoxMesh" id="BoxMesh_80nbo"]
 size = Vector3(20, 1, 20)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_feb5d"]
+size = Vector3(1000, 1, 1000)
+
 [node name="Game" type="Node3D" unique_id=352756106]
 
 [node name="Ground" type="StaticBody3D" parent="." unique_id=1338182549]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=576362325]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_mwb40")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=2069850364]
 mesh = SubResource("BoxMesh_80nbo")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1629327626]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.053547, 0)
+transform = Transform3D(1, 0, 0, 0, 0.67609364, 0.73681575, 0, -0.73681575, 0.67609364, 0, 43.52984, 84.427505)
 shadow_enabled = true
 
 [node name="Player" parent="." unique_id=1654580046 instance=ExtResource("1_80nbo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.3297076, 0)
 
-[node name="CameraPivot" type="Marker3D" parent="." unique_id=1298008284]
+[node name="OutOfBounds" type="Area3D" parent="." unique_id=1099936607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -40, 0)
+script = ExtResource("2_e2o6t")
 
-[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1264199011]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5300012, 12.072843)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="OutOfBounds" unique_id=1200663152]
+shape = SubResource("BoxShape3D_feb5d")
+
+[node name="PauseMenu" parent="." unique_id=618511976 instance=ExtResource("3_pause")]
